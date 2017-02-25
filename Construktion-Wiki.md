@@ -98,8 +98,7 @@ It's important to know that the order blueprints are registered **matters**. If 
 
 <a name="ctor">
 # Non default constructors #
-Construktion is capable of building objects with non default constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will be able to handle the request. This means if an interface is used as a constructor argument, you must either register a custom blueprint to handle that 
-interface, or register an implementation for the interface.
+Construktion is capable of building objects with non default constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will be able to handle the request. Meaning, if an interface is used as a constructor argument, you must either register a custom blueprint to handle that interface, or register an implementation for the interface.
 
 ```c#
 public class CustomBlueprintRegistry : BlueprintRegistry
