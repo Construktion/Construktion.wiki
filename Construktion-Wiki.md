@@ -88,7 +88,7 @@ var construktion = new Construktion().UseRegistry(new CustomBlueprintRegistry())
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is chosen...FIFO. In the above example, if both blueprints match strings, CustomBlueprintA will be chosen since it was the first registered. 
 
-# Objects with non default constructors #
+# Non default constructors #
 Construktion is capable of building objects with non empty constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will handle the request. This means if an interface is used as a constructor argument, you must either register a custom blueprint to handle that 
 interface, or register an implementation with the interface.
 
