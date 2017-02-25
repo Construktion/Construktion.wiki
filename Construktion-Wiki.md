@@ -43,7 +43,7 @@ public class StringBlueprint : Blueprint
 
 The ConstruktionPipeline is our chain and contains all the registered blueprints. If constructing an object is 
 more complex, we might have to send the request back through the chain. This example blueprint shows how Construktion
-builds out classes. In this case it's necessary to send subsequent objects back through the pipeline.
+builds out classes. In this case it's necessary to send subsequent objects through the pipeline.
 
 ```c#
 public class EmptyCtorBlueprint : Blueprint
