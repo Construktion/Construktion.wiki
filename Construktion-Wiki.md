@@ -3,7 +3,7 @@
 * [Customizing] (#custom)
 * [Non default constructors] (#ctor)
 * [Attribute Based Construktion](#attr)
-* [Xunit Integration](#xunit)
+* [XUnit Integration](#xunit)
 
 <a name="hiw">
 # How it works  #
@@ -139,6 +139,6 @@ public class Set : Attribute
 ```
 
 <a name="xunit">
-# Xunit Integration #
+# XUnit Integration #
 
 Coming soon
