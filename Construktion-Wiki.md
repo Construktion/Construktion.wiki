@@ -137,6 +137,3 @@ public class Set : Attribute
     }
 }
 ```
-
-You can view the [acceptance tests](https://github.com/Construktion/Construktion/tree/master/Construktion.Tests/Acceptance) for a good idea of the what 
-the library can do.
