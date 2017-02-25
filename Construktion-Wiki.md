@@ -1,4 +1,11 @@
-# How it works #
+
+* [How it works](#hiw)
+* [Customizing] (#custom)
+* [Non default constructors] (#ctor)
+* [Attribute Based Construktion](#attr)
+
+
+# How it works <a name="hiw"> #
 
 Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to accomplish it's goal. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
 
@@ -65,7 +72,7 @@ public class EmptyCtorBlueprint : Blueprint
     }
 }
 ```
-# Customizing #
+# Customizing <a name="custom">#
 
 Customizing Construktion is simply a matter of registering new blueprints. You can register a single blueprint
 
@@ -88,7 +95,7 @@ var construktion = new Construktion().UseRegistry(new CustomBlueprintRegistry())
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is chosen...FIFO. In the above example, if both blueprints match strings, CustomBlueprintA will be chosen since it was the first registered. 
 
-# Non default constructors #
+# Non default constructors <a name="ctor">#
 Construktion is capable of building objects with non empty constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will handle the request. This means if an interface is used as a constructor argument, you must either register a custom blueprint to handle that 
 interface, or register an implementation with the interface.
 
@@ -104,7 +111,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
 }
 ```
 
-#Attribute Based Construktion#
+#Attribute Based Construktion <a name="attr">#
 
 To build properties from an attribute you can implement your own blueprint, use the [AbstractAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractAttributeBlueprint.cs) or 
 probably the more convenient way, register an [AttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Simple/AttributeBlueprint.cs). 
