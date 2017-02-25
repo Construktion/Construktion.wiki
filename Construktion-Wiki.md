@@ -8,7 +8,7 @@
 <a name="hiw">
 # How it works  #
 
-Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to accomplish it's goal. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
+Construktion is an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to accomplish it's goal. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
 
 ```c#
 public interface Blueprint 
