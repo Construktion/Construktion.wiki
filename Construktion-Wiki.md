@@ -95,7 +95,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
 var construktion = new Construktion().UseRegistry(new CustomBlueprintRegistry());
 ```
 
-It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. In the above example, if both blueprints match strings, CustomBlueprintA will be chosen since it was the first registered. 
+It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. For example, if both blueprints match strings, CustomBlueprintA will be chosen since it was the first registered. 
 
 <a name="ctor">
 # Non default constructors #
