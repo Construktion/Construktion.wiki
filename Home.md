@@ -107,7 +107,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
 {
     public CustomBlueprintRegistry()
     {
-        AddBlueprint(new MyInterfaceBuilderBlueprint());
+        AddBlueprint(new MyInterfaceBlueprint());
         //OR
         Register<MyInterface, MyImplementation>();
     }
