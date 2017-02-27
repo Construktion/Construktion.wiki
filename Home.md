@@ -116,7 +116,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
 <a name="attr">
 #Attribute Based Construktion #
 
-To build properties from an attribute you can implement your own blueprint, use the [AbstractAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractAttributeBlueprint.cs) or 
+To construct properties from an attribute you can implement your own blueprint, use the [AbstractAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractAttributeBlueprint.cs) or 
 probably the more convenient way, register an [AttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Simple/AttributeBlueprint.cs). 
 
 ```c#
