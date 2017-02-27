@@ -3,7 +3,7 @@
 * [Customizing] (#custom)
 * [Non default constructors] (#ctor)
 * [Attribute Based Construktion](#attr)
-* [XUnit Integration](#xunit)
+* [xUnit Integration](#xunit)
 
 <a name="hiw">
 # How it works  #
