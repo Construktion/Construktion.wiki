@@ -152,4 +152,4 @@ public void XUnit(string name, int age)
 }
 ```
 This attribute uses Construktion's built in defaults. If you would like to use your own customized construktion
-instance, please create a derived type, passing in your instance through the constructor.
+instance, you can create a derived type and pass in your instance through the constructor.
