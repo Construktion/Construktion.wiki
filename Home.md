@@ -146,7 +146,7 @@ Until an xUnit nuget is cut, you can use this [gist](https://gist.github.com/Joe
 the DataDiscoverer attribute with your namespace and assembly. You'll then be able to decorate test cases with the custom attribute.
 ```c#
 [Theory, ConstruktionData]
-public void XUnit(string name, int age)
+public void xUnit(string name, int age)
 {
 
 }
