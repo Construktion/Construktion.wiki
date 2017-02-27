@@ -140,6 +140,16 @@ public class Set : Attribute
 ```
 
 <a name="xunit">
-# XUnit Integration #
+# xUnit Integration #
 
-Coming soon
+Until an xUnit nuget is cut, you can use this [gist](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) to enable support using xUnit's theory attribute. Make sure to update
+the DataDiscoverer attribute with your namespace and assembly. You'll then be able to decorate test cases with the custom attribute.
+```c#
+[Theory, ConstruktionData]
+public void XUnit(string name, int age)
+{
+
+}
+```
+This attribute uses Construktion's built in defaults. If you would like to use your own customized construktion
+instance, please create a derived type, passing in your instance through the constructor.
