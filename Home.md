@@ -8,7 +8,7 @@
 <a name="hiw">
 # How it works  #
 
-Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
+Internally, Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
 
 ```c#
 public interface Blueprint 
@@ -20,8 +20,7 @@ public interface Blueprint
 ```
 
 Construktion comes with many predefined blueprints to handle common requests such as strings, bools, guids, chars, etc.
-The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Here is an example of the string blueprint. It will generate a string looking something of the form "String-1740".
-
+The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Here is an example of the string blueprint. 
 ```c#
 public class StringBlueprint : Blueprint
 {
