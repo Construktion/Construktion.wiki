@@ -33,7 +33,7 @@ public class StringBlueprint : Blueprint
 
     public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
     {
-        var result = context.RequestType.Name + "-" + _random.Next(1, 10000);
+        var result = "String-" + _random.Next(1, 10000);
 
         return result;
     }
