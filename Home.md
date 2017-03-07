@@ -19,8 +19,7 @@ public interface Blueprint
 }
 ```
 
-Construktion comes with many predefined blueprints to handle common requests such as strings, bools, guids, chars, etc.
-The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Here is an example of the string blueprint. 
+The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Construktion comes with many predefined blueprints to handle common requests such as strings, bools, guids, chars, etc. Here is an example of the string blueprint. 
 ```c#
 public class StringBlueprint : Blueprint
 {
