@@ -78,7 +78,7 @@ public class EmptyCtorBlueprint : Blueprint
 Customizing Construktion is simply a matter of registering new blueprints. You can register a single blueprint
 
 ```c# 
-var construktion = new Construktion().UseBlueprint(new MyCustomBlueprint());
+var construktion = new Construktion().AddBlueprint(new MyCustomBlueprint());
 ```
 or an entire registry of blueprints
 ```c#
@@ -91,7 +91,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
     }
 }
 
-var construktion = new Construktion().UseRegistry(new CustomBlueprintRegistry());
+var construktion = new Construktion().AddRegistry(new CustomBlueprintRegistry());
 ```
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. For example, if both blueprints above match strings, CustomBlueprintA will be chosen since it was the first registered. 
