@@ -1,4 +1,3 @@
-
 * [How it works](#hiw)
 * [Customizing](#custom)
 * [Non default constructors](#ctor)
