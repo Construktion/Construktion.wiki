@@ -1,13 +1,14 @@
+
 * [How it works](#hiw)
-* [Customizing](#custom)
-* [Non default constructors](#ctor)
+* [Customizing] (#custom)
+* [Non default constructors] (#ctor)
 * [Attribute Based Construktion](#attr)
 * [xUnit Integration](#xunit)
 
 <a name="hiw">
-# How it works #
+# How it works  #
 
-To get the most out of Construktion it will help to understand how it works. Internally, Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random objects. They are defined as such:
+Internally, Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random values. They are defined as such:
 
 ```c#
 public interface Blueprint 
@@ -111,7 +112,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
 }
 ```
 <a name="attr">
-# Attribute Based Construktion #
+#Attribute Based Construktion #
 
 To construct properties from an attribute you can create your own blueprint, implement the [AbstractAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractAttributeBlueprint.cs) or 
 probably the more convenient way, register an [AttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Simple/AttributeBlueprint.cs). 
