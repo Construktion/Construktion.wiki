@@ -71,7 +71,7 @@ public class EmptyCtorBlueprint : Blueprint
     }
 }
 ```
-<a name="custom">
+<a name="custom"></a>
 # Customizing #
 
 Customizing Construktion is simply a matter of registering new blueprints. You can register a single blueprint
@@ -95,7 +95,7 @@ var construktion = new Construktion().AddRegistry(new CustomBlueprintRegistry())
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. For example, if both blueprints above match strings, CustomBlueprintA will be chosen since it was the first registered. 
 
-<a name="ctor">
+<a name="ctor"></a>
 # Non default constructors #
 Construktion is capable of building objects with non default constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will be able to handle the request. Which means, if an interface is used as a constructor argument, you must either register a custom blueprint to handle that interface, or register an implementation for the interface. If you're using an IoC container, registering a 
 "ContainerBlueprint" would be another way to accomplish this.
@@ -111,7 +111,7 @@ public class CustomBlueprintRegistry : BlueprintRegistry
     }
 }
 ```
-<a name="attr">
+<a name="attr"></a>
 #Attribute Based Construktion #
 
 To construct properties from an attribute you can create your own blueprint, implement the [AbstractAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractAttributeBlueprint.cs) or 
@@ -137,7 +137,7 @@ public class Set : Attribute
 }
 ```
 
-<a name="xunit">
+<a name="xunit"></a>
 # xUnit Integration #
 
 Until an xUnit nuget is cut, you can use this [gist](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) to enable support using xUnit's theory attribute. Make sure to update
