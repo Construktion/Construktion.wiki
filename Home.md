@@ -1,11 +1,11 @@
 
 * [How it works](#hiw)
-* [Customizing] (#custom)
-* [Non default constructors] (#ctor)
+* [Customizing](#custom)
+* [Non default constructors](#ctor)
 * [Attribute Based Construktion](#attr)
 * [xUnit Integration](#xunit)
 
-<a name="hiw">
+<a name="hiw"></a>
 # How it works  #
 
 To get the most out of Construktion it will help to understand how it works. Internally, Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random objects. They are defined as such:
