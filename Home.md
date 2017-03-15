@@ -1,7 +1,7 @@
 
 * [How it works](#hiw)
-* [Customizing] (#custom)
-* [Non default constructors] (#ctor)
+* [Customizing](#custom)
+* [Non default constructors](#ctor)
 * [Attribute Based Construktion](#attr)
 * [xUnit Integration](#xunit)
 
