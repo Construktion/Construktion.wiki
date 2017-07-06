@@ -4,6 +4,7 @@
 * [Non default constructors](#ctor)
 * [Attribute Based Construktion](#attr)
 * [xUnit Integration](#xunit)
+* [Fixie Integration](#fixie)
 
 <a name="hiw"></a>
 ## How it works  
@@ -151,3 +152,9 @@ public void xUnit(string name, int age)
 ```
 This attribute uses Construktion's built in defaults. If you would like to use your own customized construktion
 instance, you can create a derived type and pass in your instance through the constructor.
+
+
+<a name="fixie"></a>
+## Fixie Integration 
+
+Coming soon
