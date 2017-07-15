@@ -47,98 +47,68 @@ public class NullableTypeBlueprint : Blueprint
 ```
   
  
-The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Construktion comes with many predefined blueprints to handle common requests such as strings, bools, guids, chars, etc. Here is an example of the string blueprint. 
-```c#
-public class StringBlueprint : Blueprint
-{
-    private readonly Random _random = new Random();
 
+<a name="custom"></a>
+## Customizing 
+
+To build your own custom objects or overwrite any of Construktion's defaults, you can register a new blueprint. This particular blueprint would change how string properties are built
+
+```c# 
+var construktion = new Construktion().With(new CustomStringBlueprint());
+```
+```c#
+public class CustomStringBlueprint: Blueprint
+{ 
     public bool Matches(ConstruktionContext context)
     {
-        return context.RequestType == typeof(string);
+        return context.PropertyInfo?.PropertyType == typeof(string);
     }
 
     public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
     {
-        var result = "String-" + _random.Next(1, 10000);
+        var result = context.PropertyInfo.Name + "-" + Guid.NewGuid();
 
         return result;
     }
 }
 ```
 
-The ConstruktionPipeline is our chain and contains all the registered blueprints. If constructing an object is 
-more complex, we might have to send the request back through the chain. This example blueprint shows how Construktion
-builds out classes. In this case it's necessary to send subsequent objects through the pipeline.
+It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. Custom blueprints are registered before any of the library's built in defaults. 
 
+For more advanced customizations you can create a custom registry class.
 ```c#
-public class EmptyCtorBlueprint : Blueprint
+var construktion = new Construktion().With(new CustomRegistry());
+
+public class CustomRegistry : ConstruktionRegistry
 {
-    public bool Matches(ConstruktionContext context)
-    {       
-        return context.RequestType.GetTypeInfo().IsClass &&
-               context.RequestType.HasDefaultCtor();
-    }
-
-    public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    public CustomRegistry()
     {
-        var instance = Activator.CreateInstance(context.RequestType);
+        AddBlueprint<MyBlueprint>();
 
-        var properties = context.RequestType            
-            .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(x => x.CanWrite);
+        //construct a Service whenever IService is requested
+        Register<IService, Service>();
 
-        foreach (var property in properties)
-        {
-            var result = pipeline.Construct(new ConstruktionContext(property));
+        //use a specific instance
+        UseInstance<IService>(new TestService());
 
-            property.SetValue(instance, result);
-        }
+        //construct a property from its attribute
+        AddPropertyAttribute<MyAttribute>(x => x.Value);
 
-        return instance;
+        //return 0 for int and null for int? properties ending in "Id"
+        OmitIds();
+        
+        //other options
     }
 }
 ```
-<a name="custom"></a>
-## Customizing 
 
-Customizing Construktion is simply a matter of registering new blueprints. You can register a single blueprint
-
-```c# 
-var construktion = new Construktion().AddBlueprint(new MyCustomBlueprint());
-```
-or an entire registry of blueprints
-```c#
-public class CustomBlueprintRegistry : BlueprintRegistry
-{
-    public CustomBlueprintRegistry()
-    {
-        AddBlueprint(new CustomBlueprintA());
-        AddBlueprint(new CustomBlueprintB());
-    }
-}
-
-var construktion = new Construktion().AddRegistry(new CustomBlueprintRegistry());
-```
-
-It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. For example, if both blueprints above match strings, CustomBlueprintA will be chosen since it was the first registered. 
 
 <a name="ctor"></a>
 ## Non default constructors
 Construktion is capable of building objects with non default constructors and chooses the "Greediest" constructor by default. Just as long as Construktion knows how to build all of the constructor arguements it will be able to handle the request. Which means, if an interface is used as a constructor argument, you must either register a custom blueprint to handle that interface, or register an implementation for the interface. If you're using an IoC container, registering a 
 "ContainerBlueprint" would be another way to accomplish this.
 
-```c#
-public class CustomBlueprintRegistry : BlueprintRegistry
-{
-    public CustomBlueprintRegistry()
-    {
-        AddBlueprint(new MyInterfaceBlueprint());
-        //OR
-        Register<MyInterface, MyImplementation>();
-    }
-}
-```
+
 <a name="attr"></a>
 ## Attribute Based Construktion
 
