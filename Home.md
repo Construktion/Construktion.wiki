@@ -5,7 +5,6 @@
 * [Fixie Integration](#fixie)
 
 
-
 <a name="custom"></a>
 ## Customizing 
 
@@ -31,7 +30,22 @@ public class CustomStringProperties : Blueprint
 }
 ```
 
-It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. Custom blueprints are registered before any of the library's built in defaults. 
+There's also a base class to add blueprints for a specific type.
+```c#
+public class FooBlueprint : AbstractBlueprint<Foo>
+{
+    public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    {
+        return new Foo
+        {
+            Name = "Name",
+            Age = 10
+        };
+    }
+}
+```
+
+It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
 For more advanced customizations you can create a custom registry class.
 ```c#
@@ -72,7 +86,7 @@ public interface Blueprint
     object Construct(ConstruktionContext context, ConstruktionPipeline pipeline);
 }
 ```
-If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). The ConstruktionPipeline contains all registered blueprints and can be used to send subsequent objects through it to be constructed. For example, the nullable type blueprint returns either null, or a non null value of the underlying type.
+If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). The ConstruktionPipeline contains all registered blueprints and can be used to send subsequent objects through it to be constructed. For example, the default nullable type blueprint returns either null, or a non null value of the underlying type.
 ```c#
 public class NullableTypeBlueprint : Blueprint
 {
