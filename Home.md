@@ -30,7 +30,7 @@ public class CustomStringProperties : Blueprint
 }
 ```
 
-There's also a base class to add blueprints for a specific type.
+You could use a base blueprint for a specific type. There's also base PropertyAttribute and ParameterAttribute blueprints.
 ```c#
 public class FooBlueprint : AbstractBlueprint<Foo>
 {
