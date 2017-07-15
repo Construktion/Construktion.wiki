@@ -9,7 +9,7 @@
 <a name="hiw"></a>
 ## How it works  
 
-To get the most out of Construktion it will help to understand how it works. Internally, Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The workhorses of the project are the _Blueprints_. These are the links of our chain and are responsible for generating random objects. They are defined as such:
+Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for generating random objects. They are defined as such:
 
 ```c#
 public interface Blueprint 
@@ -19,7 +19,34 @@ public interface Blueprint
     object Construct(ConstruktionContext context, ConstruktionPipeline pipeline);
 }
 ```
+If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). The ConstruktionPipeline contains all registered blueprints and can be used to send subsequent objects through it to be constructed. For example, the nullable type blueprint returns either null, or a non null value of the underlying type.
+```c#
+public class NullableTypeBlueprint : Blueprint
+{
+    private readonly Random _random = new Random();
 
+    public bool Matches(ConstruktionContext context)
+    {
+        var typeInfo = context.RequestType.GetTypeInfo();
+
+        return typeInfo.IsGenericType &&
+               typeInfo.GetGenericTypeDefinition() == typeof(Nullable<>);
+    }
+
+    public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    {
+        var closedType = context.RequestType.GetGenericArguments()[0];
+
+        var useNull = _random.Next(1, 5);
+
+        return useNull == 1 
+            ? null 
+            : pipeline.Send(new ConstruktionContext(closedType));
+    }
+}
+```
+  
+ 
 The matches method determines if the Blueprint is capable of constructing the request. If it matches, the request will be constructed using that blueprint. Construktion comes with many predefined blueprints to handle common requests such as strings, bools, guids, chars, etc. Here is an example of the string blueprint. 
 ```c#
 public class StringBlueprint : Blueprint
