@@ -8,7 +8,7 @@
 <a name="custom"></a>
 ## Customizing 
 
-To build your own custom objects or overwrite any of Construktion's defaults, you only have to register a new "blueprint". This particular blueprint would change how string properties are built
+To build your own custom objects or overwrite any of Construktion's defaults, you can register a new "blueprint". This particular blueprint would change how string properties are built
 
 ```c# 
 var construktion = new Construktion().With(new CustomStringProperties());
