@@ -138,7 +138,7 @@ Coming soon
 If things aren't working as expected, you can get a debug log in the following way:
 ```c#
 var debuggingConstruktion = new DebuggingConstruktion();
-var context = new ConstruktionContext(typeof(WillThrowFoo));
+var context = new ConstruktionContext(typeof(MyClass));
 
 var result = debuggingConstruktion.DebuggingConstruct(context, out string log);
 ```
