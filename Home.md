@@ -3,6 +3,7 @@
 * [How it works](#hiw)
 * [xUnit Integration](#xunit)
 * [Fixie Integration](#fixie)
+* [Debugging](#debugging)
 
 
 <a name="custom"></a>
@@ -130,3 +131,14 @@ public void xUnit(string name, int age)
 ## Fixie Integration 
 
 Coming soon
+
+<a name="debugging"></a>
+## Debugging
+
+If things aren't working as expected, you can get a debug log in the following way:
+```c#
+var debuggingConstruktion = new DebuggingConstruktion();
+var context = new ConstruktionContext(typeof(WillThrowFoo));
+
+var result = debuggingConstruktion.DebuggingConstruct(context, out string log);
+```
