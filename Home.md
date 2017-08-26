@@ -64,8 +64,8 @@ public class CustomRegistry : ConstruktionRegistry
         //use a specific instance
         UseInstance<IService>(new TestService());
 
-        //construct a property from its attribute
-        AddPropertyAttribute<MyAttribute>(x => x.Value);
+        //ignore string properties named "IgnoreMe"
+        OmitProperties(x => x.Name == "IgnoreMe", typeof(string));
 
         //return 0 for int and null for int? properties ending in "Id"
         OmitIds();
