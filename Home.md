@@ -50,8 +50,6 @@ It's important to know that the order blueprints are registered **matters**. If 
 
 For more advanced customizations you can create a custom registry class.
 ```c#
-var construktion = new Construktion().With(new CustomRegistry());
-
 public class CustomRegistry : ConstruktionRegistry
 {
     public CustomRegistry()
@@ -73,6 +71,8 @@ public class CustomRegistry : ConstruktionRegistry
         //other options
     }
 }
+//usage 
+var construktion = new Construktion().With(new CustomRegistry());
 ```
 <a name="hiw"></a>
 ## How it works  
