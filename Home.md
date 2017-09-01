@@ -119,7 +119,7 @@ public class NullableTypeBlueprint : Blueprint
 <a name="xunit"></a>
 ## xUnit Integration 
 
-Include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace and assembly, customize the construktion instance as you need and decorate your test methods with:
+Include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance. Then decorate your test methods with:
 
 ```c#
 [Theory, ConstruktionData]
