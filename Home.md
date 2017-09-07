@@ -31,8 +31,6 @@ public class StringPropertyBlueprint : Blueprint
 var construktion = new Construktion().With(new StringPropertyBlueprint());
 ```
 
-It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
-
 Most customization's will be added through the registry class.
 
 ```c#
@@ -60,6 +58,10 @@ public class CustomRegistry : ConstruktionRegistry
  
 var construktion = new Construktion().With(new CustomRegistry());
 ```
+
+It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
+
+
 An AbstractBlueprint can also be used for specific types. If you'd like to handle properties or parameters with a specific
 attribute specially, there's a base PropertyAttributeBlueprint and ParameterAttributeBlueprint. 
 
