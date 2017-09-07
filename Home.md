@@ -40,11 +40,11 @@ public class CustomRegistry : ConstruktionRegistry
     {          
         AddBlueprint<MyBlueprint>();
 
-        //ignore string properties named "IgnoreMe"
-        OmitProperties(x => x.Name == "IgnoreMe", typeof(string));
-
         //return 0 for int and null for int? properties ending in "Id"
         OmitIds();
+
+        //ignore string properties named "IgnoreMe"
+        OmitProperties(x => x.Name == "IgnoreMe", typeof(string));        
         
         //construct a Service whenever IService is requested
         Register<IService, Service>();
