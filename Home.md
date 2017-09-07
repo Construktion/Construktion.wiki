@@ -9,7 +9,7 @@
 <a name="custom"></a>
 ## Customizing 
 
-To customize how objects are built, you can create a new "blueprint". If the blueprint matches the context, it will be used to build that object. This blueprint would be used to construct string properties.
+To customize how objects are built, you can create a new ["blueprint"](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Blueprint.cs). If the blueprint matches the context, it will be used to build that object. This blueprint would be used to construct string properties.
 
 ```c#
 public class StringPropertyBlueprint : Blueprint
@@ -65,8 +65,8 @@ var construktion = new Construktion().With(new CustomRegistry());
 **Note:** the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
 
-An AbstractBlueprint can also be used for specific types. If you'd like to handle properties or parameters with a specific
-attribute specially, there's a base PropertyAttributeBlueprint and ParameterAttributeBlueprint. 
+An [AbstractBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractBlueprint.cs) can also be used for specific types. If you'd like to handle properties or parameters with a specific
+attribute specially, there's a base [PropertyAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/PropertyAttributeBlueprint.cs) and [ParameterAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/ParameterAttributeBlueprint.cs). 
 
 ```c#
 public class FooBlueprint : AbstractBlueprint<Foo>
