@@ -9,13 +9,10 @@
 <a name="custom"></a>
 ## Customizing 
 
-To build your own custom objects or overwrite any of Construktion's defaults, you can register a new "blueprint". This particular blueprint would be used to construct string properties.
+To customize how your objects are built, you can create a new "blueprint". If the blueprint matches the context, it will be used to build that object. This blueprint would be used to construct string properties.
 
-```c# 
-var construktion = new Construktion().With(new CustomStringProperties());
-```
 ```c#
-public class StringProperties : Blueprint
+public class StringPropertyBlueprint : Blueprint
 { 
     public bool Matches(ConstruktionContext context)
     {
@@ -29,26 +26,15 @@ public class StringProperties : Blueprint
         return result;
     }
 }
-```
 
-You could use a base blueprint for a specific type. There's also base PropertyAttribute and ParameterAttribute blueprints.
-```c#
-public class FooBlueprint : AbstractBlueprint<Foo>
-{
-    public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
-    {
-        return new Foo
-        {
-            Name = "Name",
-            Age = 10
-        };
-    }
-}
+//usage 
+var construktion = new Construktion().With(new StringPropertyBlueprint());
 ```
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
-For more advanced customizations you can create a custom registry class.
+You can add your own customization with a registry class.
+
 ```c#
 public class CustomRegistry : ConstruktionRegistry
 {
@@ -71,10 +57,26 @@ public class CustomRegistry : ConstruktionRegistry
         //other options
     }
 }
-
-//usage 
+ 
 var construktion = new Construktion().With(new CustomRegistry());
 ```
+An AbstractBlueprint can also be used for specific types. If you'd like to handle properties or parameters with a specific
+attribute specially, there's a base PropertyAttributeBlueprint and ParameterAttributeBlueprint. 
+
+```c#
+public class FooBlueprint : AbstractBlueprint<Foo>
+{
+    public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    {
+        return new Foo
+        {
+            Name = "Name",
+            Age = 10
+        };
+    }
+}
+```
+
 <a name="hiw"></a>
 ## How it works  
 
