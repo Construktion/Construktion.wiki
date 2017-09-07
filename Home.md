@@ -38,7 +38,7 @@ public class CustomRegistry : ConstruktionRegistry
 {
     public CustomRegistry()
     {          
-        AddBlueprint<ContainerBlueprint>();
+        AddBlueprint<MyBlueprint>();
 
         //ignore string properties named "IgnoreMe"
         OmitProperties(x => x.Name == "IgnoreMe", typeof(string));
@@ -52,7 +52,7 @@ public class CustomRegistry : ConstruktionRegistry
         //use a specific instance
         UseInstance<IService>(new TestService());
 
-        //plug in an IoC container 
+        //use your IoC container 
         AddBlueprint<ContainerBlueprint>();
    
         //other options
@@ -62,7 +62,7 @@ public class CustomRegistry : ConstruktionRegistry
 var construktion = new Construktion().With(new CustomRegistry());
 ```
 
-**Note:** the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
+**Note:** the order blueprints are registered **does matter**. If two blueprints match the same context, the first one that was added will be used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
 
 An [AbstractBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractBlueprint.cs) can also be used for specific types. If you'd like to handle properties or parameters with a specific
