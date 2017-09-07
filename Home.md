@@ -9,13 +9,13 @@
 <a name="custom"></a>
 ## Customizing 
 
-To build your own custom objects or overwrite any of Construktion's defaults, you can register a new "blueprint". This particular blueprint would change how string properties are built
+To build your own custom objects or overwrite any of Construktion's defaults, you can register a new "blueprint". This particular blueprint would be used to construct string properties.
 
 ```c# 
 var construktion = new Construktion().With(new CustomStringProperties());
 ```
 ```c#
-public class CustomStringProperties : Blueprint
+public class StringProperties : Blueprint
 { 
     public bool Matches(ConstruktionContext context)
     {
