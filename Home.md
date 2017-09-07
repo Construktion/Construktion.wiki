@@ -81,7 +81,7 @@ public class FooBlueprint : AbstractBlueprint<Foo>
 <a name="hiw"></a>
 ## How it works  
 
-Construktion uses an implementation of the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for generating random objects. They are defined as such:
+Construktion uses the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for creating our objects. They are defined as such:
 
 ```c#
 public interface Blueprint 
