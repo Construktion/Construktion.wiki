@@ -33,7 +33,7 @@ var construktion = new Construktion().With(new StringPropertyBlueprint());
 
 It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
-You can add your own customization with a registry class.
+Most customization's will be added through the registry class.
 
 ```c#
 public class CustomRegistry : ConstruktionRegistry
