@@ -52,7 +52,7 @@ public class CustomRegistry : ConstruktionRegistry
         //use a specific instance
         UseInstance<IService>(new TestService());
 
-        //use your IoC container 
+        //example IoC container blueprint 
         AddBlueprint<ContainerBlueprint>();
    
         //other options
