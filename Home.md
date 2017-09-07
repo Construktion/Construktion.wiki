@@ -31,7 +31,7 @@ public class StringPropertyBlueprint : Blueprint
 var construktion = new Construktion().With(new StringPropertyBlueprint());
 ```
 
-Most customization's will be added through the registry class.
+Most configuration will be added through the registry class.
 
 ```c#
 public class CustomRegistry : ConstruktionRegistry
@@ -59,7 +59,7 @@ public class CustomRegistry : ConstruktionRegistry
 var construktion = new Construktion().With(new CustomRegistry());
 ```
 
-It's important to know that the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
+**Note:** the order blueprints are registered **matters**. If two blueprints match the same request, the first one registered is used... FIFO. All custom blueprints will be registered before the library's defaults. 
 
 
 An AbstractBlueprint can also be used for specific types. If you'd like to handle properties or parameters with a specific
@@ -93,6 +93,7 @@ public interface Blueprint
 }
 ```
 If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). The ConstruktionPipeline contains all registered blueprints and can be used to send subsequent objects through it to be constructed. For example, the default nullable type blueprint returns either null, or a non null value of the underlying type.
+
 ```c#
 public class NullableTypeBlueprint : Blueprint
 {
