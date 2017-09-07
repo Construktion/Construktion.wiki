@@ -31,7 +31,7 @@ public class StringPropertyBlueprint : Blueprint
 var construktion = new Construktion().With(new StringPropertyBlueprint());
 ```
 
-Most configuration will be added through the registry class.
+Configuration can be added through the registry class.
 
 ```c#
 public class CustomRegistry : ConstruktionRegistry
