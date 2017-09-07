@@ -37,14 +37,8 @@ Most configuration will be added through the registry class.
 public class CustomRegistry : ConstruktionRegistry
 {
     public CustomRegistry()
-    {
-        AddBlueprint<MyBlueprint>();
-
-        //construct a Service whenever IService is requested
-        Register<IService, Service>();
-
-        //use a specific instance
-        UseInstance<IService>(new TestService());
+    {          
+        AddBlueprint<ContainerBlueprint>();
 
         //ignore string properties named "IgnoreMe"
         OmitProperties(x => x.Name == "IgnoreMe", typeof(string));
@@ -52,6 +46,15 @@ public class CustomRegistry : ConstruktionRegistry
         //return 0 for int and null for int? properties ending in "Id"
         OmitIds();
         
+        //construct a Service whenever IService is requested
+        Register<IService, Service>();
+
+        //use a specific instance
+        UseInstance<IService>(new TestService());
+
+        //plug in an IoC container 
+        AddBlueprint<ContainerBlueprint>();
+   
         //other options
     }
 }
