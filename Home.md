@@ -73,11 +73,7 @@ public class FooBlueprint : AbstractBlueprint<Foo>
 {
     public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
     {
-        return new Foo
-        {
-            Name = "Name",
-            Age = 10
-        };
+        return new Foo();       
     }
 }
 ```
