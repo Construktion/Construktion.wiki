@@ -9,7 +9,7 @@
 <a name="custom"></a>
 ## Customizing 
 
-To customize how your objects are built, you can create a new "blueprint". If the blueprint matches the context, it will be used to build that object. This blueprint would be used to construct string properties.
+To customize how objects are built, you can create a new "blueprint". If the blueprint matches the context, it will be used to build that object. This blueprint would be used to construct string properties.
 
 ```c#
 public class StringPropertyBlueprint : Blueprint
