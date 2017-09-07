@@ -1,8 +1,8 @@
 
 * [Customizing](#custom)
-* [How it works](#hiw)
 * [xUnit Integration](#xunit)
 * [Fixie Integration](#fixie)
+* [How it works](#hiw)
 * [Debugging](#debugging)
 
 
@@ -78,6 +78,25 @@ public class FooBlueprint : AbstractBlueprint<Foo>
 }
 ```
 
+
+
+<a name="xunit"></a>
+## xUnit Integration 
+
+Include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance. Then decorate your test methods with:
+
+```c#
+[Theory, ConstruktionData]
+public void xUnit(string name, int age)
+{
+
+}
+```
+<a name="fixie"></a>
+## Fixie Integration 
+
+Coming soon
+
 <a name="hiw"></a>
 ## How it works  
 
@@ -118,24 +137,6 @@ public class NullableTypeBlueprint : Blueprint
     }
 }
 ```
-
-
-<a name="xunit"></a>
-## xUnit Integration 
-
-Include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance. Then decorate your test methods with:
-
-```c#
-[Theory, ConstruktionData]
-public void xUnit(string name, int age)
-{
-
-}
-```
-<a name="fixie"></a>
-## Fixie Integration 
-
-Coming soon
 
 <a name="debugging"></a>
 ## Debugging
