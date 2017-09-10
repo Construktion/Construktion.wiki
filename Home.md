@@ -41,7 +41,7 @@ public class CustomRegistry : ConstruktionRegistry
         //return 0 for int and null for int? properties ending in "Id"
         OmitIds();
 
-        //ignore string properties named "IgnoreMe"
+        //omit string properties named "IgnoreMe"
         OmitProperties(x => x.Name == "IgnoreMe", typeof(string));        
         
         //construct a Service whenever IService is requested
