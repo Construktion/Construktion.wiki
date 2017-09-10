@@ -21,9 +21,7 @@ public class StringPropertyBlueprint : Blueprint
 
     public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
     {
-        var result = context.PropertyInfo.Name + "-" + Guid.NewGuid();
-
-        return result;
+        return context.PropertyInfo.Name + "-" + Guid.NewGuid();
     }
 }
 
