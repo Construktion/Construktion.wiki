@@ -9,7 +9,7 @@
 <a name="custom"></a>
 ## Customizing 
 
-To customize how objects are built, you can create a new [blueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Blueprint.cs). If the blueprint matches the context, it will be used to build that object. The below blueprint would construct string properties.
+To customize how objects are built, you can create a new [blueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Blueprint.cs). If the blueprint matches the context, it will be used to build that object. The below blueprint will construct string properties and overrides how the library does it by default.
 
 ```c#
 public class StringPropertyBlueprint : Blueprint
