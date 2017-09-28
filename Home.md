@@ -1,7 +1,6 @@
 
 * [Customizing](#custom)
 * [xUnit Integration](#xunit)
-* [Fixie Integration](#fixie)
 * [How it works](#hiw)
 * [Debugging](#debugging)
 
@@ -90,11 +89,6 @@ public void xUnit(string name, int age)
 
 }
 ```
-<a name="fixie"></a>
-## Fixie Integration 
-
-Coming soon
-
 <a name="hiw"></a>
 ## How it works  
 
