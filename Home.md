@@ -104,7 +104,7 @@ public interface Blueprint
 ```
 If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). 
 
-The ConstruktionPipeline contains all registered blueprints and can be used to send subsequent objects through it to be constructed. For example, the default nullable type blueprint returns either null, or a non null value of the underlying type.
+The ConstruktionPipeline can be used to send child objects/properties through to be constructed. For example, the default nullable type blueprint returns either null, or a non null value of the underlying type.
 
 ```c#
 public class NullableTypeBlueprint : Blueprint
