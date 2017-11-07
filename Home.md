@@ -80,7 +80,7 @@ public class FooBlueprint : AbstractBlueprint<Foo>
 <a name="xunit"></a>
 ## xUnit Integration 
 
-This will get easier, but for the time being include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance. Then decorate your test methods with:
+This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance. Then decorate your test methods with:
 
 ```c#
 [Theory, ConstruktionData]
