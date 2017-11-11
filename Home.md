@@ -63,7 +63,7 @@ var construktion = new Construktion().With(new CustomRegistry());
 **Note:** the order blueprints are registered **does matter**. If two blueprints match the same context, the first one that was added will be used... FIFO. All custom blueprints will be registered before the library's [defaults](https://github.com/Construktion/Construktion/blob/b45a7b2edd3f7e494e42e02c1315d70a476bd593/Construktion/DefaultBlueprints.cs#L18). 
 
 
-An [AbstractBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractBlueprint.cs) can also be used for specific types. There is also a [PropertyAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/PropertyAttributeBlueprint.cs) and [ParameterAttributeBlueprint] https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/ParameterAttributeBlueprint.cs) for the scenarios where you'd like to handle a specific attribute specially. 
+An [AbstractBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractBlueprint.cs) can also be used for specific types. There is also a [PropertyAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/PropertyAttributeBlueprint.cs) and [ParameterAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/ParameterAttributeBlueprint.cs) for the scenarios where you'd like to handle a specific attribute specially. 
 
 ```c#
 public class FooBlueprint : AbstractBlueprint<Foo>
