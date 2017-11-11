@@ -1,6 +1,7 @@
 
 * [Customizing](#custom)
 * [xUnit Integration](#xunit)
+* [Exit Blueprints](#eb)
 * [How it works](#hiw)
 * [Debugging](#debugging)
 
@@ -89,6 +90,23 @@ public void xUnit(string name, int age)
 
 }
 ```
+
+<a name="eb"><a/>
+## Exit Blueprints
+There may be scenarios when you want to alter an object after it has already gone through the pipeline of blueprints. The exit blueprints receive a fully constructed object and are the last chance to alter it. These are called at the end of the pipeline after all other blueprints have had a chance to construct the object.
+```c#
+public class FooExitBlueprint : AbstractExitBlueprint<Foo>
+{
+    public override bool Matches(Foo item, ConstruktionContext context) => true;
+
+    //foo has already been constructed and sent through the pipeline
+    //make any last changes to the object here
+    public override Foo Construct(Foo item, ConstruktionPipeline pipeline) => item;
+}
+
+//can also be added through the registry
+var construktion = new Construktion().With(new FooExitBlueprint());
+```
 <a name="hiw"></a>
 ## How it works  
 
@@ -131,7 +149,6 @@ public class NullableTypeBlueprint : Blueprint
     }
 }
 ```
-
 <a name="debugging"></a>
 ## Debugging
 
