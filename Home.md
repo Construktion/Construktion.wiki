@@ -103,7 +103,7 @@ public class FooExitBlueprint : AbstractExitBlueprint<Foo>
     public override Foo Construct(Foo item, ConstruktionPipeline pipeline) => item;
 }
 
-//can also be added through the registry
+//This can also be added through the registry
 var construktion = new Construktion().With(new FooExitBlueprint());
 ```
 <a name="hiw"></a>
