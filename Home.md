@@ -1,6 +1,7 @@
 * [Blueprints](#blueprints)
 * [Customizing](#customizing)
 * [xUnit Integration](#xunit)
+* [The Pipeline](#pipeline)
 * [Fakes and Runtime Types](#fakes)
 * [Exit Blueprints](#eb)
 * [How it Works](#hiw)
@@ -94,6 +95,22 @@ public void xUnit(string name, int age)
 }
 ```
 
+<a name="pipeline"><a/>
+## The Pipeline
+
+The pipeline is responsible for organizing how our objects are created. The ConstruktionSettings contains configuration metadata: the current blueprints, recursion settings, constructor strategy, etc.The Send method will construct additional objects along with the one it's designed for (perhaps it's properties). Inject is covered [here](#fakes).
+
+```c#
+public interface ConstruktionPipeline
+{
+    ConstruktionSettings Settings { get; }
+
+    object Send(ConstruktionContext context);
+
+    void Inject(Type requestType, object value);
+}
+```
+
 <a name="fakes"><a/>
 ## Fakes and Runtime Types
 
@@ -143,7 +160,6 @@ public class FooExitBlueprint : AbstractExitBlueprint<Foo>
     public override Foo Construct(Foo item, ConstruktionPipeline pipeline) => item;
 }
 
-//This can also be added through the registry
 var construktion = new Construktion().With(new FooExitBlueprint());
 ```
 <a name="hiw"></a>
@@ -151,43 +167,10 @@ var construktion = new Construktion().With(new FooExitBlueprint());
 
 Construktion uses the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for creating our objects. They are defined as such:
 
-```c#
-public interface Blueprint 
-{
-    bool Matches(ConstruktionContext context);
-
-    object Construct(ConstruktionContext context, ConstruktionPipeline pipeline);
-}
-```
 If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). 
 
-The ConstruktionPipeline can be used to send child objects/properties through to be constructed. For example, the default nullable type blueprint returns either null, or a non null value of the underlying type.
+It's the job of _ConstruktionPipeline_ to gather all our configurations and create our objects.
 
-```c#
-public class NullableTypeBlueprint : Blueprint
-{
-    private readonly Random _random = new Random();
-
-    public bool Matches(ConstruktionContext context)
-    {
-        var typeInfo = context.RequestType.GetTypeInfo();
-
-        return typeInfo.IsGenericType &&
-               typeInfo.GetGenericTypeDefinition() == typeof(Nullable<>);
-    }
-
-    public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
-    {
-        var closedType = context.RequestType.GetGenericArguments()[0];
-
-        var useNull = _random.Next(1, 5);
-
-        return useNull == 1 
-            ? null 
-            : pipeline.Send(new ConstruktionContext(closedType));
-    }
-}
-```
 <a name="debugging"></a>
 ## Debugging
 
