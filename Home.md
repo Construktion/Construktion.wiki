@@ -98,7 +98,7 @@ public void xUnit(string name, int age)
 <a name="pipeline"><a/>
 ## The Pipeline
 
-The pipeline is responsible for organizing how our objects are created. The ConstruktionSettings contains configuration metadata: the current blueprints, recursion settings, constructor strategy, etc.The Send method will construct additional objects along with the one it's designed for (perhaps it's properties). Inject is covered [here](#fakes).
+The pipeline is responsible for organizing how our objects are created. The ConstruktionSettings contains configuration metadata: the current blueprints, recursion settings, constructor strategy, etc. The Send method will construct additional objects along with the one it's designed for (perhaps it's properties). Inject is covered [here](#fakes).
 
 ```c#
 public interface ConstruktionPipeline
