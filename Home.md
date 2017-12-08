@@ -1,15 +1,24 @@
-
-* [Customizing](#custom)
+* [Blueprints](#blueprints)
+* [Customizing](#customizing)
 * [xUnit Integration](#xunit)
+* [Fakes and Runtime Types](#fakes)
 * [Exit Blueprints](#eb)
-* [How it works](#hiw)
+* [How it Works](#hiw)
 * [Debugging](#debugging)
 
+<a name="blueprints"></a>
+## Blueprints
 
-<a name="custom"></a>
-## Customizing 
+Create a blueprint to customize how objects are built. The library has many default blueprints built in for the most common types.
+```c#
+public interface Blueprint
+{
+    bool Matches(ConstruktionContext context);
 
-To customize how objects are built, you can create a new [blueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/Blueprint.cs). If the blueprint matches the context, it will be used to build that object. The below blueprint will construct string properties and overrides how the library does it by default.
+    object Construct(ConstruktionContext context, ConstruktionPipeline pipeline);
+}
+```
+The Matches method determines the type of objects it will create. Using this blueprint will override the default string property blueprint that's in the library.
 
 ```c#
 public class StringPropertyBlueprint : Blueprint
@@ -25,11 +34,20 @@ public class StringPropertyBlueprint : Blueprint
     }
 }
 
-//usage 
-var construktion = new Construktion().With(new StringPropertyBlueprint());
 ```
-
-Configuration can also be added through the registry class.
+A type safe AbstractBlueprint can also be used. This will construct all types of Foo, whether it be a property, method param, etc. 
+```c#
+public class FooBlueprint : AbstractBlueprint<Foo>
+{
+    public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    {
+        return new Foo();       
+    }
+}
+```
+<a name="customizing"></a>
+## Customizing
+Blueprints and other customizations can be added through a construktion instance or grouped inside a registry class.
 
 ```c#
 public class CustomRegistry : ConstruktionRegistry
@@ -57,36 +75,58 @@ public class CustomRegistry : ConstruktionRegistry
     }
 }
  
+var construktion = new Construktion().With(new FooBlueprint());
 var construktion = new Construktion().With(new CustomRegistry());
 ```
 
-**Note:** the order blueprints are registered **does matter**. If two blueprints match the same context, the first one that was added will be used... FIFO. All custom blueprints will be registered before the library's [defaults](https://github.com/Construktion/Construktion/blob/b45a7b2edd3f7e494e42e02c1315d70a476bd593/Construktion/DefaultBlueprints.cs#L18). 
-
-
-An [AbstractBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/AbstractBlueprint.cs) can also be used for specific types. There's also a [PropertyAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/PropertyAttributeBlueprint.cs) and [ParameterAttributeBlueprint](https://github.com/Construktion/Construktion/blob/master/Construktion/Blueprints/ParameterAttributeBlueprint.cs) for the scenarios where you'd like to handle a specific attribute specially. 
-
-```c#
-public class FooBlueprint : AbstractBlueprint<Foo>
-{
-    public override Foo Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
-    {
-        return new Foo();       
-    }
-}
-```
-
-
+**Note:** the order blueprints are registered **matters**. If two blueprints match the same context, the first one that was added will be used... FIFO.
 
 <a name="xunit"></a>
 ## xUnit Integration 
 
-This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance in the gist and then decorate your test methods with:
+This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance from the gist and then decorate your test methods with:
 
 ```c#
 [Theory, ConstruktionData]
 public void xUnit(string name, int age)
 {
 
+}
+```
+
+<a name="fakes"><a/>
+## Fakes and Runtime Types
+
+For scenarios when you want to inject fakes and other runtime types, call `pipeline.Inject(context.RequestType, instance)`. 
+Below is an example from the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) project that demonstrates injecting fakes using FakeItEasy. In this scenario the TeamManager has a dependency on the AgentService. Since we inject the fake AgentService into the pipeline, the instance of TeamManger will receive the fake AgentService.
+
+```c#
+public class FakeBuilderBlueprint : Blueprint
+{
+    public bool Matches(ConstruktionContext context) => context.ParameterInfo?.Name.StartsWith("fake") ?? false;
+
+    public object Construct(ConstruktionContext context, ConstruktionPipeline pipeline)
+    {
+        var method = typeof(A)
+            .GetMethod("Fake", Type.EmptyTypes)
+            .MakeGenericMethod(context.ParameterInfo.ParameterType);
+
+        var fake = method.Invoke(null, null);
+
+        pipeline.Inject(context.RequestType, fake);
+
+        return fake;
+    }
+}
+
+[Theory, ConstruktionData]
+public void should_use_fake_builder(Agent agent, AgentService fakeAgentService, TeamManager teamManager)
+{
+    A.CallTo(() => fakeAgentService.CallAgent(agent.Id)).Returns(true);
+
+    teamManager.Contact(agent);
+
+    agent.ContactedByTeam.ShouldBeTrue();
 }
 ```
 
@@ -99,7 +139,7 @@ public class FooExitBlueprint : AbstractExitBlueprint<Foo>
     public override bool Matches(Foo item, ConstruktionContext context) => true;
 
     //foo has already been constructed and sent through the pipeline
-    //make any last changes to the object here
+    //make any last minute changes to the object here
     public override Foo Construct(Foo item, ConstruktionPipeline pipeline) => item;
 }
 
