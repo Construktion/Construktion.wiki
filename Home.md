@@ -115,7 +115,7 @@ public interface ConstruktionPipeline
 ## Fakes and Runtime Types
 
 For scenarios when you want to inject fakes and other runtime types, call `pipeline.Inject(context.RequestType, instance)`. 
-Below is an example from the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) project that demonstrates injecting fakes using FakeItEasy. In this scenario the TeamManager has a dependency on the AgentService. Since we inject the fake AgentService into the pipeline, TeamManger receives the fake instance.
+An injected instance will be used whenever an object of that type is requested. Below is an example from the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) project that demonstrates injecting fakes using FakeItEasy. In this scenario the TeamManager has a dependency on the AgentService. Since we inject the fake AgentService into the pipeline, TeamManger receives the fake instance.
 
 ```c#
 public class FakeBuilderBlueprint : Blueprint
