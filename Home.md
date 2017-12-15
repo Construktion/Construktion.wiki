@@ -115,7 +115,7 @@ public interface ConstruktionPipeline
 ## Fakes and Runtime Types
 
 For scenarios when you want to inject fakes and other runtime types, call `pipeline.Inject(context.RequestType, instance)`. 
-An injected instance will be used whenever an object of that type is requested. Below is an example from the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) project that demonstrates injecting fakes using FakeItEasy. In this scenario the TeamManager has a dependency on the AgentService. Since we inject the fake AgentService into the pipeline, TeamManger receives the fake instance.
+An injected instance will be used anywhere in the object graph when that type is requested. Below is an modified example from the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) project that demonstrates injecting fakes using [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy). In this scenario the Restaurant has a dependency on the DeliveryService. Since we inject the fake DeliveryService into the pipeline, the Restaurant will be created with this fake instance.
 
 ```c#
 public class FakeBuilderBlueprint : Blueprint
@@ -137,13 +137,13 @@ public class FakeBuilderBlueprint : Blueprint
 }
 
 [Theory, ConstruktionData]
-public void should_use_fake_builder(Agent agent, AgentService fakeAgentService, TeamManager teamManager)
+public void example_fake(Order order, DeliveryService fakeDeliveryService, Restaurant restaurant)
 {
-    A.CallTo(() => fakeAgentService.CallAgent(agent.Id)).Returns(true);
+    A.CallTo(() => fakeDeliveryService.Deliver(order.Id)).Returns(true);
 
-    teamManager.Contact(agent);
+    restaurant.Deliver(order);
 
-    agent.ContactedByTeam.ShouldBeTrue();
+    order.Delivered.ShouldBeTrue();
 }
 ```
 
@@ -165,7 +165,7 @@ var construktion = new Construktion().With(new FooExitBlueprint());
 <a name="hiw"></a>
 ## How it works  
 
-Construktion uses the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for creating our objects. They are defined as such:
+Construktion uses the [chain of responsibility](https://sourcemaking.com/design_patterns/chain_of_responsibility) design pattern to construct objects. The main extension point are the _Blueprints_. These are the links of our chain and are responsible for creating our objects.
 
 If a blueprint matches, it will be used to Construct the context. The ConstruktionContext wraps the object being constructed and has 3 properties, the RequestType (string, bool, etc), PropertyInfo (if it's a property info), and ParameterInfo (if it's a parameter info). 
 
