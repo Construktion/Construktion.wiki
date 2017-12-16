@@ -85,7 +85,7 @@ var construktion = new Construktion().With(new CustomRegistry());
 <a name="xunit"></a>
 ## xUnit Integration 
 
-This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance from the gist and then decorate your test methods with the attributes below. Refer to the [samples repo](https://github.com/Construktion/Construktion/blob/master/Construktion.Samples/ConstruktionData.cs) for an actual example.
+This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance from the gist and then decorate your test methods with the attributes below. Refer to the [samples](https://github.com/Construktion/Construktion/blob/master/Construktion.Samples/ConstruktionData.cs) for an actual example.
 
 ```c#
 [Theory, ConstruktionData]
