@@ -72,6 +72,9 @@ public class CustomRegistry : ConstruktionRegistry
         //example IoC container blueprint 
         AddBlueprint<ContainerBlueprint>();
    
+        //construct top level properties only
+        MaxDepth(1);
+       
         //other options
     }
 }
