@@ -1,9 +1,10 @@
 * [Blueprints](#blueprints)
 * [Customizing](#customizing)
-* [xUnit Integration](#xunit)
 * [The Pipeline](#pipeline)
 * [Fakes and Runtime Types](#fakes)
 * [Exit Blueprints](#eb)
+* [XUnit](#xunit)
+* [Fixie](#fixie)
 * [How it Works](#hiw)
 * [Debugging](#debugging)
 
@@ -85,19 +86,6 @@ var construktion = new Construktion().With(new CustomRegistry());
 
 **Note:** the order blueprints are registered **matters**. If two blueprints match the same context, the first one that was added will be used... FIFO.
 
-<a name="xunit"></a>
-## xUnit Integration 
-
-This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance from the gist and then decorate your test methods with the attributes below. Refer to the [samples](https://github.com/Construktion/Construktion/blob/master/Construktion.Samples/ConstruktionData.cs) for an actual example.
-
-```c#
-[Theory, ConstruktionData]
-public void xUnit(string name, int age)
-{
-
-}
-```
-
 <a name="pipeline"><a/>
 ## The Pipeline
 
@@ -165,6 +153,50 @@ public class FooExitBlueprint : AbstractExitBlueprint<Foo>
 
 var construktion = new Construktion().With(new FooExitBlueprint());
 ```
+
+<a name="xunit"></a>
+## xUnit Integration 
+
+This will get easier, but for the time being, include this [class](https://gist.github.com/JoeGannon/a7ae55a545f8471c7d173744651ac3a7) in your project to enable support for xUnit's theory attribute. Update the namespace, assembly, and construktion instance from the gist and then decorate your test methods with the attributes below. Refer to the [samples](https://github.com/Construktion/Construktion/tree/master/Construktion.Samples) for an actual example.
+
+```c#
+[Theory, ConstruktionData]
+public void xUnit(string name, int age)
+{
+
+}
+```
+
+<a name="fixie"></a>
+## Fixie
+
+Configure Fixie's Parameter Source
+
+```c#
+public class FixieConvention : Convention
+{
+  public FixieConvention()
+  {
+      Parameters.Add(ConstruktionParameterSource);
+  }
+
+  public IEnumerable<object[]> ConstruktionParameterSource(MethodInfo method)
+  {
+      var construktion = new Construktion();
+      var parameters = new List<object>();
+
+      foreach (var paramInfo in method.GetParameters())
+      {
+          var result = construktion.Construct(paramInfo);
+
+          parameters.Add(result);
+      }
+
+      return new[] { parameters.ToArray() };
+  }
+}
+```
+
 <a name="hiw"></a>
 ## How it works  
 
