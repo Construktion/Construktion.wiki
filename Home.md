@@ -152,7 +152,7 @@ public void example_fake(Order order, DeliveryService fakeDeliveryService, Resta
 
 <a name="eb"><a/>
 ## Exit Blueprints
-There may be scenarios when you want to alter an object after it has already gone through the pipeline of blueprints. The exit blueprints receive a fully constructed object and are the last chance to alter it. These are called at the end of the pipeline after all other blueprints have had a chance to construct the object.
+There may be scenarios when you want to alter an object after it has already gone through the pipeline of blueprints. The exit blueprints receive a fully constructed object and are the last chance to alter it. These are called at the end of the pipeline after all other blueprints have had a chance to construct the object. If a value is null for any reason, the exit blueprint will not be called. If this behavior isn't desired please open an [issue](https://github.com/Construktion/Construktion/issues). 
 ```c#
 public class FooExitBlueprint : AbstractExitBlueprint<Foo>
 {
